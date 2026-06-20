@@ -20,6 +20,19 @@ I implemented a transformer model from scratch using PyTorch, based on the paper
 > public datasets (Alpaca, Dolly, Anthropic HH-RLHF, UltraFeedback, GSM8K) and built for
 > multi-GPU (DDP + bf16). See **[POST_TRAINING.md](POST_TRAINING.md)** for the full guide.
 
+## What this repository contains
+
+This repository now covers two major tracks:
+
+1. base transformer pretraining from scratch
+2. post-training and alignment workflows including SFT, reward modeling, PPO, DPO, and GRPO
+
+It also includes:
+- editable JSON configs under `configs/`
+- a Streamlit UI under `ui/`
+- a docs site under `docs/`
+- script-driven training, evaluation, and inference flows
+
 Below is the output of the trained 13 million parameter LLM:
 
 ```
@@ -174,6 +187,17 @@ train-llm-from-scratch/
 `scripts/` directory contains scripts for downloading the dataset, preprocessing the data, training the model, and generating text using the trained model. `src/models/` directory contains the implementation of the transformer model, multi-layer perceptron (MLP), attention mechanisms, and transformer blocks.`config/` directory contains the configuration file with default parameters. `data_loader/` directory contains functions for creating data loaders/iterators.
 
 > **Beyond the base model:** `src/post_training/` adds the full alignment suite (SFT → reward model → PPO/DPO → GRPO), configured by editable JSON in `configs/`, with a beautiful Streamlit control panel (`ui/`) and a Material for MkDocs site (`docs/`). The original teaching files above are unchanged. See **[POST_TRAINING.md](POST_TRAINING.md)** and the [`docs/`](docs/README.md) site.
+
+## Suggested entry points
+
+If you are new to the repository:
+
+1. read this `README.md`
+2. read `POST_TRAINING.md`
+3. inspect `configs/`
+4. inspect `scripts/`
+5. inspect `src/` and `src/post_training/`
+6. use `docs/README.md` for the theory/site side
 
 ## Usage
 
